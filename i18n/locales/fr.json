@@ -35,5 +35,7 @@
   "seo_service_category1": "Site web sur mesure",
   "seo_service_category2": "Application web sur mesure",
   "seo_service_category3": "Back-office sur mesure",
-  "seo_service_category4": "Migration et optimisation Vue.js / Nuxt"
+  "seo_service_category4": "Migration et optimisation Vue.js / Nuxt",
+  "party_on": "Mode fête",
+  "party_off": "Quitter le mode fête"
 }

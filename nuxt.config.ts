@@ -90,7 +90,6 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: [
-        'zdog', // CJS
         '@unhead/schema-org/vue',
         '@vue/devtools-core',
         '@vue/devtools-kit',

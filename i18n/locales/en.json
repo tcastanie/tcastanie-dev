@@ -35,5 +35,7 @@
   "seo_service_category1": "Custom website",
   "seo_service_category2": "Custom web application",
   "seo_service_category3": "Custom back-office",
-  "seo_service_category4": "Vue.js / Nuxt migration and optimisation"
+  "seo_service_category4": "Vue.js / Nuxt migration and optimisation",
+  "party_on": "Party mode",
+  "party_off": "Leave party mode"
 }

@@ -38,6 +38,21 @@ defineOgImage('Carte', {
   site: route?.fullPath || '',
 })
 
+// shared names with the portfolio card this page morphs from / back into
+const vtProject = useState<string>('vt-project', () => '')
+vtProject.value = route.path
+const body = useTemplateRef('body')
+onMounted(() => {
+  const image = page.value?.image?.split('/').pop()
+  if (!image || !body.value)
+    return
+  const img = [
+    ...body.value.querySelectorAll('img'),
+  ].find(el => el.src.includes(image))
+  if (img)
+    img.style.viewTransitionName = 'project-img'
+})
+
 const items = useBreadcrumbItems({
   overrides: [
     false,
@@ -55,7 +70,9 @@ const items = useBreadcrumbItems({
   <UPage v-if="page">
     <UPageBody>
       <UBreadcrumb :items="items" />
-      <ContentRenderer :value="page" class="[&_:is(h1,h2,h3)]:font-hubot" />
+      <div ref="body">
+        <ContentRenderer :value="page" class="[&_:is(h1,h2,h3)]:font-hubot [&_h1]:[view-transition-name:project-title] [&_h1]:w-fit" />
+      </div>
     </UPageBody>
 
     <template v-if="page.type === 'pro'" #right>

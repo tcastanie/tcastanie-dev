@@ -2,7 +2,8 @@
 const route = useRoute()
 const { t } = useI18n()
 const getRouteBaseName = useRouteBaseName()
-const { partyMode, togglePartyMode } = usePartyMode()
+const { partyMode } = usePartyMode()
+const { hyperjump } = useHyperjump()
 
 const items = computed(() => [
   {
@@ -24,7 +25,7 @@ const items = computed(() => [
     title="tcastanie.dev"
     to="/"
     mode="slideover"
-    class="font-hubot"
+    class="font-hubot [view-transition-name:site-header]"
     :ui="{
       root: partyMode ? 'backdrop-blur-none' : undefined,
       body: 'grid',
@@ -34,13 +35,26 @@ const items = computed(() => [
     <UNavigationMenu :items="items" variant="link" />
 
     <template #right>
-      <img
+      <button
         v-if="partyMode"
-        src="/gifs/earth.gif"
-        width="36" height="36" class="me-4"
-        @click="togglePartyMode()"
+        type="button"
+        class="me-4 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        :aria-label="$t('party_off')"
+        :title="$t('party_off')"
+        @click="hyperjump($event.currentTarget)"
       >
+        <img src="/gifs/earth.gif" alt="" width="36" height="36" class="block">
+      </button>
       <SelectLocale class="hidden lg:flex" />
+
+      <UButton
+        icon="i-mingcute-celebrate-line"
+        color="neutral" variant="ghost"
+        :aria-label="partyMode ? $t('party_off') : $t('party_on')"
+        :aria-pressed="partyMode"
+        :class="{ 'animate-spin': partyMode }"
+        @click="hyperjump($event.currentTarget)"
+      />
 
       <UColorModeButton variant="ghost" />
 

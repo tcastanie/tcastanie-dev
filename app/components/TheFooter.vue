@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-const { partyMode, togglePartyMode } = usePartyMode()
+const { partyMode } = usePartyMode()
+const { hyperjump } = useHyperjump()
 </script>
 
 <template>
@@ -14,8 +15,10 @@ const { partyMode, togglePartyMode } = usePartyMode()
     <UButton
       icon="i-mingcute-celebrate-line"
       color="neutral" variant="ghost"
+      :aria-label="partyMode ? $t('party_off') : $t('party_on')"
+      :aria-pressed="partyMode"
       :class="{ 'animate-spin': partyMode }"
-      @click="togglePartyMode"
+      @click="hyperjump($event.currentTarget)"
     />
     <img v-if="partyMode" src="/gifs/valid-css2.png" width="88" height="31">
 

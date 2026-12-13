@@ -29,6 +29,24 @@ const activeTab = shallowRef(isTab(route.query.tab)
 
 const projectsOfType = (type?: string | number) => projects.value?.filter(p => p.type === type)
 
+// card ↔ project page morph: only the card being opened (or returned to) carries the shared names
+const vtProject = useState<string>('vt-project', () => '')
+function cardUi(path: string) {
+  return vtProject.value === path
+    ? { image: 'object-center [view-transition-name:project-img]', title: 'w-fit [view-transition-name:project-title]' }
+    : { image: 'object-center' }
+}
+
+// Pro ↔ Perso: the new grid shows at once and settles in from the side it came from.
+// No view transition here: snapshotting the page made the grid blink out and back.
+const tabIndex = (value: string) => tabsItems.value.findIndex(tab => tab.value === value)
+const tabDir = shallowRef(0) // 0 until the first switch, so the initial render doesn't animate
+watch(activeTab, (value, previous) => {
+  tabDir.value = tabIndex(value) > tabIndex(previous)
+    ? 1
+    : -1
+})
+
 onMounted(() => {
   const hash = route.hash.slice(1)
   if (isTab(hash)) {
@@ -64,7 +82,8 @@ watch(activeTab, tab => router.replace({
         :unmount-on-hide="false"
         variant="link"
         size="lg"
-        :ui="{ list: 'mb-8' }"
+        :ui="{ list: 'mb-8', content: tabDir ? 'tab-enter' : undefined }"
+        :style="{ '--tab-dir': tabDir }"
       >
         <template #content="{ item }">
           <UBlogPosts>
@@ -75,7 +94,8 @@ watch(activeTab, tab => router.replace({
               :to="project.path"
               :date="project.date"
               :badge="project.wip ? { label: $t('wip'), variant: 'subtle' } : undefined"
-              :ui="{ image: 'object-center' }"
+              :ui="cardUi(project.path)"
+              @click="vtProject = project.path"
             />
           </UBlogPosts>
         </template>
