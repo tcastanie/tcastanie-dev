@@ -2,6 +2,11 @@
 // Cartoon ringed planet rendered with a single WebGL2 fragment shader.
 // Cel-shaded sphere + 32 capsule ring segments, cursor-driven light, drag-to-spin with inertia.
 // Falls back to a CSS sphere when WebGL2 is unavailable.
+// First sighting per visit: the planet wakes on its night side, the light swings round to the visitor
+// (it follows their cursor afterwards) and the planet coasts in on leftover spin.
+
+// shared by every instance: coming back to the home page in the same visit skips the sunrise
+let hasArrived = false
 
 const canvas = useTemplateRef('canvas')
 const fallback = shallowRef(false)
@@ -239,6 +244,30 @@ onMounted(async () => {
   let rafId: number | undefined
   let lastT = 0
 
+  // arrival: the light starts behind the planet, low on the right, and comes round to the front
+  const DAWN_MS = 3000
+  const NIGHT_LIGHT: [number, number, number] = [1.1, -0.15, -0.95]
+  const DAY_Z = 0.75
+  const ARRIVAL_SPIN = 5 // rad/s on top of the base rate, decays with the drag inertia
+  const arriving = !hasArrived && !reducedMotion.matches
+  let dawnStart: number | undefined
+  let dawn = arriving ? 0 : 1
+  // slow start: the night side holds while the planet fades in, the terminator crosses once it is opaque
+  const easeInOutCubic = (x: number) => x < 0.5
+    ? 4 * x * x * x
+    : 1 - (-2 * x + 2) ** 3 / 2
+
+  function beginArrival(now: number) {
+    if (ready.value)
+      return
+    ready.value = true
+    hasArrived = true
+    if (arriving) {
+      dawnStart = now
+      spinVel = ARRIVAL_SPIN
+    }
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const w = Math.round(el!.clientWidth * dpr)
@@ -250,11 +279,15 @@ onMounted(async () => {
   }
 
   function draw() {
-    const lz = 0.75
-    const len = Math.hypot(light[0], light[1], lz)
+    // during the sunrise, blend from the night light toward the live (cursor-driven) one
+    const d = easeInOutCubic(dawn)
+    const lx = NIGHT_LIGHT[0] + (light[0] - NIGHT_LIGHT[0]) * d
+    const ly = NIGHT_LIGHT[1] + (light[1] - NIGHT_LIGHT[1]) * d
+    const lz = NIGHT_LIGHT[2] + (DAY_Z - NIGHT_LIGHT[2]) * d
+    const len = Math.hypot(lx, ly, lz)
     gl!.uniform1f(u.spin, spin)
     gl!.uniform2f(u.tilt, tilt, 0)
-    gl!.uniform3f(u.light, light[0] / len, light[1] / len, lz / len)
+    gl!.uniform3f(u.light, lx / len, ly / len, lz / len)
     gl!.uniform1f(u.px, 2 / el!.width * 1.5)
     gl!.clearColor(0, 0, 0, 0)
     gl!.clear(gl!.COLOR_BUFFER_BIT)
@@ -279,10 +312,12 @@ onMounted(async () => {
     // light eases toward the cursor
     const ease = 1 - Math.exp(-dt * 4)
     light = [light[0] + (lightTarget[0] - light[0]) * ease, light[1] + (lightTarget[1] - light[1]) * ease]
+    if (dawnStart !== undefined && dawn < 1)
+      dawn = Math.min(1, (t - dawnStart) / DAWN_MS)
 
     draw()
 
-    const settled = still && !dragging && Math.abs(spinVel) < 1e-3 && Math.abs(tiltVel) < 1e-3
+    const settled = still && !dragging && dawn >= 1 && Math.abs(spinVel) < 1e-3 && Math.abs(tiltVel) < 1e-3
       && Math.abs(lightTarget[0] - light[0]) < 1e-3 && Math.abs(lightTarget[1] - light[1]) < 1e-3
     rafId = visible && !document.hidden && !settled && !jumping.value
       ? requestAnimationFrame(frame)
@@ -359,9 +394,12 @@ onMounted(async () => {
 
   const io = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
-    if (visible)
+    if (visible) {
+      // the arrival plays when the planet is first seen, not off-screen below the fold
+      beginArrival(performance.now())
       start()
-    else stop()
+    }
+    else { stop() }
   })
   io.observe(el)
   const ro = new ResizeObserver(() => {
@@ -391,11 +429,9 @@ onMounted(async () => {
     fallback.value = true
   })
 
+  // first frame (night side, still invisible); the observer reveals it once it is on screen
   resize()
   draw()
-  ready.value = true
-  visible = true
-  start()
 
   cleanup = () => {
     stop()
@@ -430,8 +466,8 @@ onBeforeUnmount(() => cleanup?.())
   opacity: 0;
   scale: 0.94;
   transition:
-    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-    scale 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 2700ms cubic-bezier(0.16, 1, 0.3, 1),
+    scale 4200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .planet-canvas.is-ready {
   opacity: 1;

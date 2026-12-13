@@ -4,6 +4,7 @@
 @source "../../../content/**/*";
 
 @theme static {
+  --font-sans: 'Mona Sans', sans-serif;
   --font-mona: 'Mona Sans', sans-serif;
   --font-hubot: 'Hubot Sans', sans-serif;
 
@@ -25,6 +26,7 @@
   /* --ui-container: var(--container-4xl); */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 /* ---------- View transitions ----------
@@ -93,6 +95,56 @@
 @keyframes vt-fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* ---------- Arrival (home, first load only) ----------
+   The grid rises from the horizon behind the name, the photo is set down,
+   then name, title and the rest drift up out of a blur, one after another.
+   The planet's sunrise is in ThePlanet.client.vue. */
+@property --grid-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 300px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* long, slow settle on a gentle ease-out: expo would finish the movement in the first
+     fifth and hide the length; cubic keeps it visibly drifting into place */
+  .arrive .arrive-grid {
+    animation: arrive-grid 3600ms var(--ease-out-cubic) 240ms both;
+  }
+  .arrive .arrive-avatar {
+    animation: arrive-avatar 1900ms var(--ease-out-cubic) both;
+  }
+  .arrive .arrive-item {
+    animation: arrive-rise 1900ms var(--ease-out-cubic) both;
+    animation-delay: calc(var(--i, 0) * 260ms + 120ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrive .arrive-grid {
+    animation: vt-fade-in 600ms ease-out both;
+  }
+}
+
+@keyframes arrive-grid {
+  from {
+    --grid-r: 0px;
+  }
+}
+@keyframes arrive-rise {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 36px;
+  }
+}
+@keyframes arrive-avatar {
+  from {
+    opacity: 0;
+    scale: 1.4;
+    filter: blur(8px);
   }
 }
 

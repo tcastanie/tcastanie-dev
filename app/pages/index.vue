@@ -4,6 +4,9 @@ import { joinURL } from 'ufo'
 
 const { t } = useI18n()
 const { partyMode } = usePartyMode()
+// the entrance plays on a real arrival (server render + hydration), not on client-side returns to home
+const nuxtApp = useNuxtApp()
+const arriving = import.meta.server || !!nuxtApp.isHydrating
 
 useSeoMeta({
   title: t('seo_home_title'),
@@ -76,13 +79,13 @@ const links = shallowRef<ButtonProps[]>([
 </script>
 
 <template>
-  <UPage>
+  <UPage :class="{ arrive: arriving }">
     <UPageBody>
       <UPageSection
         :description="$t('hello')"
         orientation="horizontal"
         :features="features"
-        :ui="{ description: 'text-lg text-toned', links: 'flex-col' }"
+        :ui="{ description: 'text-lg text-toned', links: 'flex-col', wrapper: 'arrive-item [--i:3]' }"
       >
         <template #top>
           <div class="relative h-63 content-end overflow-hidden w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -96,21 +99,21 @@ const links = shallowRef<ButtonProps[]>([
                 loading: 'eager',
               }"
               size="3xl"
-              :ui="{ root: 'gap-4', avatar: 'size-16' }"
+              :ui="{ root: 'gap-4', avatar: 'size-16 arrive-avatar' }"
               class="mb-16 [view-transition-name:uuser]"
               :class="{ 'animate-bounce': partyMode }"
             >
               <template #default>
-                <h1 class="font-semibold text-highlighted font-hubot text-4xl">
+                <h1 class="font-semibold text-highlighted font-hubot text-4xl arrive-item [--i:1]">
                   Thibaut Castanié
                 </h1>
-                <h2 class="text-toned font-normal text-xl tracking-normal">
+                <h2 class="text-toned font-normal text-xl tracking-normal arrive-item [--i:2]">
                   {{ $t('main_subtitle') }}
                 </h2>
               </template>
             </UUser>
             <InteractiveGridPattern
-              class="mask-[radial-gradient(300px_circle_at_center,white,transparent)] inset-0 h-[200%] -skew-x-6 -skew-y-3"
+              class="arrive-grid mask-[radial-gradient(var(--grid-r)_circle_at_center,white,transparent)] inset-0 h-[200%] -skew-x-6 -skew-y-3"
             />
           </div>
         </template>
