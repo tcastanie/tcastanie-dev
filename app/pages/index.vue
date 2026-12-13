@@ -48,6 +48,10 @@ const features = shallowRef([
     icon: 'i-mingcute-code-line',
   },
   {
+    description: t('home35'),
+    icon: 'i-mingcute-robot-line',
+  },
+  {
     description: t('home4'),
     icon: 'i-mingcute-briefcase-line',
   },

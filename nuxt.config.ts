@@ -171,6 +171,7 @@ export default defineNuxtConfig({
         'Vue.js',
         'Nuxt',
         'Directus',
+        'Artificial intelligence',
         'Front-end development',
         'Web development',
       ],
