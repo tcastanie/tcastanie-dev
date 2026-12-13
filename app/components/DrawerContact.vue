@@ -2,24 +2,28 @@
 const { t } = useI18n()
 const { partyMode } = usePartyMode()
 
-const cards = computed(() => [{
-  title: t('email'),
-  description: 'contact@tcastanie.dev',
-  icon: 'i-mingcute-mail-send-line',
-  to: 'mailto:contact@tcastanie.dev',
-  target: '_blank',
-}, {
-  title: 'LinkedIn',
-  description: t('lets_connect'),
-  icon: 'i-mingcute-linkedin-line',
-  to: 'https://www.linkedin.com/in/tcastanie',
-  target: '_blank',
-}, {
-  title: 'Malt',
-  description: t('hire_me'),
-  to: 'https://www.malt.fr/profile/tcastanie',
-  target: '_blank',
-}])
+const cards = computed(() => [
+  {
+    title: t('email'),
+    description: 'contact@tcastanie.dev',
+    icon: 'i-mingcute-mail-send-line',
+    to: 'mailto:contact@tcastanie.dev',
+    target: '_blank',
+  },
+  {
+    title: 'LinkedIn',
+    description: t('lets_connect'),
+    icon: 'i-mingcute-linkedin-line',
+    to: 'https://www.linkedin.com/in/tcastanie',
+    target: '_blank',
+  },
+  {
+    title: 'Malt',
+    description: t('hire_me'),
+    to: 'https://www.malt.fr/profile/tcastanie',
+    target: '_blank',
+  },
+])
 </script>
 
 <template>

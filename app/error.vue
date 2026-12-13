@@ -7,7 +7,9 @@ const { error } = defineProps<{
 
 const localePath = useLocalePath()
 useHead(useLocaleHead())
-useHead({ script: useScripts() })
+useHead({
+  script: useScripts(),
+})
 
 onMounted(() => {
   const { status, statusText, data } = error

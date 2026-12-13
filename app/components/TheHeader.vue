@@ -4,16 +4,19 @@ const { t } = useI18n()
 const getRouteBaseName = useRouteBaseName()
 const { partyMode, togglePartyMode } = usePartyMode()
 
-const items = computed(() => [{
-  label: t('nav1'),
-  icon: 'i-mingcute-folder-open-2-line',
-  to: '/portfolio',
-  active: getRouteBaseName(route)?.startsWith('portfolio'),
-}, {
-  label: t('nav2'),
-  icon: 'i-mingcute-profile-line',
-  to: '/cv',
-}])
+const items = computed(() => [
+  {
+    label: t('nav1'),
+    icon: 'i-mingcute-folder-open-2-line',
+    to: '/portfolio',
+    active: getRouteBaseName(route)?.startsWith('portfolio'),
+  },
+  {
+    label: t('nav2'),
+    icon: 'i-mingcute-profile-line',
+    to: '/cv',
+  },
+])
 </script>
 
 <template>

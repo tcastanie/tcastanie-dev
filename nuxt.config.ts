@@ -25,8 +25,18 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/manifest.webmanifest' },
         { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
-        { rel: 'icon', href: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-        { rel: 'icon', href: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+        {
+          rel: 'icon',
+          href: '/favicon-32x32.png',
+          sizes: '32x32',
+          type: 'image/png',
+        },
+        {
+          rel: 'icon',
+          href: '/favicon-16x16.png',
+          sizes: '16x16',
+          type: 'image/png',
+        },
       ],
       meta: [
         { name: 'theme-color', content: '#E6375A' },
@@ -127,19 +137,21 @@ export default defineNuxtConfig({
 
   robots: {
     credits: false,
-    groups: [{
-      userAgent: '*',
-      allow: '/',
-      contentUsage: {
-        'train-ai': 'n',
-        'search': 'y',
+    groups: [
+      {
+        userAgent: '*',
+        allow: '/',
+        contentUsage: {
+          'train-ai': 'n',
+          'search': 'y',
+        },
+        contentSignal: {
+          'ai-train': 'no',
+          'search': 'yes',
+          'ai-input': 'yes',
+        },
       },
-      contentSignal: {
-        'ai-train': 'no',
-        'search': 'yes',
-        'ai-input': 'yes',
-      },
-    }],
+    ],
   },
 
   schemaOrg: {
@@ -153,7 +165,15 @@ export default defineNuxtConfig({
       email: 'contact@tcastanie.dev',
       alternateName: 'tcastanie.dev',
       url: 'https://tcastanie.dev',
-      knowsAbout: ['JavaScript', 'TypeScript', 'Vue.js', 'Nuxt', 'Directus', 'Front-end development', 'Web development'],
+      knowsAbout: [
+        'JavaScript',
+        'TypeScript',
+        'Vue.js',
+        'Nuxt',
+        'Directus',
+        'Front-end development',
+        'Web development',
+      ],
       address: {
         '@type': 'PostalAddress',
         'addressLocality': 'Montpellier',

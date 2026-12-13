@@ -4,7 +4,10 @@ import { joinURL } from 'ufo'
 const { locale, t } = useI18n()
 const { partyMode } = usePartyMode()
 
-useSeoMeta({ title: t('seo_cv_title'), description: t('seo_cv_desc') })
+useSeoMeta({
+  title: t('seo_cv_title'),
+  description: t('seo_cv_desc'),
+})
 useHead({ titleTemplate: '%s' })
 defaultOgImage(`CV ${t('of')} Thibaut Castanié`)
 
@@ -12,7 +15,9 @@ const siteConfig = useSiteConfig()
 useSchemaOrg([
   defineWebPage({
     '@type': 'ProfilePage',
-    'mainEntity': { '@id': joinURL(siteConfig.url, '/#identity') },
+    'mainEntity': {
+      '@id': joinURL(siteConfig.url, '/#identity'),
+    },
   }),
 ])
 
@@ -26,14 +31,18 @@ const links = shallowRef([
     icon: 'i-mingcute-pdf-line',
     to: '/cv/cv-thibaut-castanie.pdf',
     external: true,
-    class: locale.value === 'fr' ? 'order-1' : 'order-2',
+    class: locale.value === 'fr'
+      ? 'order-1'
+      : 'order-2',
   },
   {
     label: t('in_english'),
     icon: 'i-mingcute-pdf-line',
     to: '/cv/cv-thibaut-castanie-en.pdf',
     external: true,
-    class: locale.value === 'fr' ? 'order-2' : 'order-1',
+    class: locale.value === 'fr'
+      ? 'order-2'
+      : 'order-1',
   },
 ])
 const skills = shallowRef([

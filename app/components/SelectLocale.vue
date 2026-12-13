@@ -9,7 +9,9 @@ const locales = [
 ]
 
 const model = computed({
-  get: () => (locale.value === 'en' ? 'en-GB' : locale.value),
+  get: () => (locale.value === 'en'
+    ? 'en-GB'
+    : locale.value),
   set: code => setLocale(code.split('-')[0] as typeof locale.value),
 })
 </script>

@@ -5,7 +5,10 @@ import { joinURL } from 'ufo'
 const { t } = useI18n()
 const { partyMode } = usePartyMode()
 
-useSeoMeta({ title: t('seo_home_title'), description: t('seo_home_desc') })
+useSeoMeta({
+  title: t('seo_home_title'),
+  description: t('seo_home_desc'),
+})
 useHead({ titleTemplate: '%s' })
 defaultOgImage('Thibaut Castanié')
 
@@ -16,7 +19,9 @@ useSchemaOrg([
     serviceType: t('seo_service_type'),
     description: t('seo_service_desc'),
     category: [1, 2, 3, 4].map(i => t(`seo_service_category${i}`)),
-    provider: { '@id': joinURL(siteConfig.url, '/#identity') },
+    provider: {
+      '@id': joinURL(siteConfig.url, '/#identity'),
+    },
     areaServed: [
       { '@type': 'City', 'name': 'Montpellier' },
       { '@type': 'Country', 'name': 'France', 'identifier': 'FR' },
@@ -29,33 +34,41 @@ useSchemaOrg([
   }),
 ])
 
-const features = shallowRef([{
-  description: t('home1'),
-  icon: 'i-mingcute-layout-6-line',
-}, {
-  description: t('home2'),
-  icon: 'i-mingcute-chart-bar-2-line',
-}, {
-  description: t('home3'),
-  icon: 'i-mingcute-code-line',
-}, {
-  description: t('home4'),
-  icon: 'i-mingcute-briefcase-line',
-}])
+const features = shallowRef([
+  {
+    description: t('home1'),
+    icon: 'i-mingcute-layout-6-line',
+  },
+  {
+    description: t('home2'),
+    icon: 'i-mingcute-chart-bar-2-line',
+  },
+  {
+    description: t('home3'),
+    icon: 'i-mingcute-code-line',
+  },
+  {
+    description: t('home4'),
+    icon: 'i-mingcute-briefcase-line',
+  },
+])
 
-const links = shallowRef<ButtonProps[]>([{
-  label: t('nav1'),
-  icon: 'i-mingcute-folder-open-2-line',
-  to: '/portfolio',
-  variant: 'outline',
-  color: 'neutral',
-}, {
-  label: t('nav2'),
-  icon: 'i-mingcute-profile-line',
-  to: '/cv',
-  variant: 'outline',
-  color: 'neutral',
-}])
+const links = shallowRef<ButtonProps[]>([
+  {
+    label: t('nav1'),
+    icon: 'i-mingcute-folder-open-2-line',
+    to: '/portfolio',
+    variant: 'outline',
+    color: 'neutral',
+  },
+  {
+    label: t('nav2'),
+    icon: 'i-mingcute-profile-line',
+    to: '/cv',
+    variant: 'outline',
+    color: 'neutral',
+  },
+])
 </script>
 
 <template>
