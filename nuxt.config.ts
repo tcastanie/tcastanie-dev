@@ -68,6 +68,21 @@ export default defineNuxtConfig({
     '/blog': {
       redirect: { to: '/portfolio', statusCode: 301 },
     },
+    '/portfolio/plateforme-apprentissage': {
+      redirect: { to: '/portfolio', statusCode: 301 },
+    },
+    '/portfolio/learning-platform': {
+      redirect: { to: '/portfolio', statusCode: 301 },
+    },
+    '/en/portfolio/learning-platform': {
+      redirect: { to: '/en/portfolio', statusCode: 301 },
+    },
+    '/cv/CV_Thibaut_Castanié.pdf': {
+      redirect: { to: '/cv', statusCode: 301 },
+    },
+    '/cv/CV_Thibaut_Castanié_EN.pdf': {
+      redirect: { to: '/en/cv', statusCode: 301 },
+    },
   },
   future: {
     compatibilityVersion: 5,
@@ -121,6 +136,8 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'fr',
     strategy: 'prefix_except_default',
+    // Googlebot followed the detection from / to /en and saw the French home page in English
+    detectBrowserLanguage: false,
   },
   icon: {
     clientBundle: {
