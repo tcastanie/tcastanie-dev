@@ -6,7 +6,7 @@ seo:
   title: "Gîte Booking Website, Domaine l'Angélus"
   description: "Custom website for Domaine l'Angélus in the Lot, France: gîte and dog training bookings, online payments and a back office built around the hosts' work."
 sitemap:
-  lastmod: 2026-07-27
+  lastmod: 2026-12-23
 ---
 
 # Domaine l'Angélus
@@ -40,7 +40,7 @@ Website for Domaine l'Angélus, located in Figeac in the Lot, offering gîtes an
   title: Lighthouse scores
   icon: i-mingcute-lighthouse-line
   ---
-  - Performance: 85
+  - Performance: 96
   - Accessibility: 98
   - Best Practices: 100
   - SEO: 100

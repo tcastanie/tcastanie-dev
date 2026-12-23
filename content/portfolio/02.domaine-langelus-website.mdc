@@ -6,7 +6,7 @@ seo:
   title: "Site de réservation de gîtes, Domaine l'Angélus"
   description: "Site sur mesure du Domaine l'Angélus, dans le Lot : réservation de gîte et de cours de dressage, paiement en ligne et back-office adapté au métier."
 sitemap:
-  lastmod: 2026-07-27
+  lastmod: 2026-12-23
 ---
 
 # Domaine l'Angélus
@@ -40,7 +40,7 @@ Site web pour le domaine l'Angélus, situé à Figeac dans le Lot, proposant des
   title: Scores lighthouse
   icon: i-mingcute-lighthouse-line
   ---
-  - Performances : 85
+  - Performances : 96
   - Accessibilité : 98
   - Bonnes pratiques : 100
   - SEO : 100
