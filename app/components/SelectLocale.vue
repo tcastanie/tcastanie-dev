@@ -22,6 +22,7 @@ const model = computed({
     :locales="locales"
     variant="ghost"
     :ui="{
+      base: 'min-w-24',
       trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
     }"
   />

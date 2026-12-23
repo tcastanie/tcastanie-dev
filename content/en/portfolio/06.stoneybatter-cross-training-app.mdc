@@ -3,8 +3,11 @@ type: pro
 date: 2025-04-01
 description: A bespoke web application that reduced a Dublin CrossFit gym's monthly web management costs by 97%
 image: /portfolio/stoneybatter_social.webp
+seo:
+  title: "Booking App for a CrossFit Gym in Dublin"
+  description: "Class bookings, memberships and Stripe payments: a custom web app that cut a Dublin CrossFit gym's management costs from €273 to €8 a month."
 sitemap:
-  lastmod: 2025-06-01
+  lastmod: 2026-07-27
 ---
 
 # Stoneybatter Cross Training App

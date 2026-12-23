@@ -7,20 +7,20 @@ const cards = computed(() => [
     title: t('email'),
     description: 'contact@tcastanie.dev',
     icon: 'i-mingcute-mail-send-line',
-    to: 'mailto:contact@tcastanie.dev',
+    to: contactLinks.email,
     target: '_blank',
   },
   {
     title: 'LinkedIn',
     description: t('lets_connect'),
     icon: 'i-mingcute-linkedin-line',
-    to: 'https://www.linkedin.com/in/tcastanie',
+    to: contactLinks.linkedin,
     target: '_blank',
   },
   {
     title: 'Malt',
     description: t('hire_me'),
-    to: 'https://www.malt.fr/profile/tcastanie',
+    to: contactLinks.malt,
     target: '_blank',
   },
 ])

@@ -3,8 +3,11 @@ type: pro
 date: 2025-04-01
 description: Une application web sur mesure qui a réduit les frais de gestion web mensuels d'une salle de crossfit dublinoise de 97%
 image: /portfolio/stoneybatter_social.webp
+seo:
+  title: "Application de réservation pour salle de CrossFit"
+  description: "Une application web sur mesure qui a fait passer les frais d'une salle de CrossFit dublinoise de 273 € à 8 € par mois. Réservations et abonnements via Stripe."
 sitemap:
-  lastmod: 2025-06-01
+  lastmod: 2026-07-27
 ---
 
 # App Stoneybatter Cross Training

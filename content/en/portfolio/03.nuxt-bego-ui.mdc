@@ -1,6 +1,9 @@
 ---
 type: perso
 date: 2024-07-01
+seo:
+  title: "Nuxt Bego UI, a Component Library for Nuxt"
+  description: "Nuxt Bego UI, a component library for Nuxt based on UnoCSS: live showcase and source code on GitHub."
 sitemap:
   lastmod: 2025-05-29
 ---

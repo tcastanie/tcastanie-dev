@@ -104,12 +104,14 @@ const links = shallowRef<ButtonProps[]>([
               :class="{ 'animate-bounce': partyMode }"
             >
               <template #default>
-                <h1 class="font-semibold text-highlighted font-hubot text-4xl arrive-item [--i:1]">
-                  Thibaut Castanié
+                <h1>
+                  <span class="block font-semibold text-highlighted font-hubot text-4xl arrive-item [--i:1]">Thibaut Castanié</span>
+                  {{ ' ' }}
+                  <span class="block text-toned font-normal text-xl tracking-normal text-balance arrive-item [--i:2]">
+                    {{ $t('main_subtitle') }}
+                    <span class="block text-base text-muted">{{ $t('main_expertise') }}</span>
+                  </span>
                 </h1>
-                <h2 class="text-toned font-normal text-xl tracking-normal arrive-item [--i:2]">
-                  {{ $t('main_subtitle') }}
-                </h2>
               </template>
             </UUser>
             <InteractiveGridPattern

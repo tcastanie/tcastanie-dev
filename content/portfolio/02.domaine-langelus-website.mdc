@@ -2,8 +2,11 @@
 type: pro
 date: 2024-07-01
 image: /portfolio/doma_social.webp
+seo:
+  title: "Site de réservation de gîtes, Domaine l'Angélus"
+  description: "Site sur mesure du Domaine l'Angélus, dans le Lot : réservation de gîte et de cours de dressage, paiement en ligne et back-office adapté au métier."
 sitemap:
-  lastmod: 2025-05-29
+  lastmod: 2026-07-27
 ---
 
 # Domaine l'Angélus

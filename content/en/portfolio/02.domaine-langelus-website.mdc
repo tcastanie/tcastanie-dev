@@ -2,8 +2,11 @@
 type: pro
 date: 2024-07-01
 image: /portfolio/doma_social.webp
+seo:
+  title: "Gîte Booking Website, Domaine l'Angélus"
+  description: "Custom website for Domaine l'Angélus in the Lot, France: gîte and dog training bookings, online payments and a back office built around the hosts' work."
 sitemap:
-  lastmod: 2025-05-29
+  lastmod: 2026-07-27
 ---
 
 # Domaine l'Angélus

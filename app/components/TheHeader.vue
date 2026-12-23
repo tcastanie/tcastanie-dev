@@ -58,7 +58,7 @@ const items = computed(() => [
 
       <UColorModeButton variant="ghost" />
 
-      <UButton icon="i-mingcute-github-line" to="https://github.com/tcastanie" target="_blank" variant="ghost" color="neutral" />
+      <UButton icon="i-mingcute-github-line" to="https://github.com/tcastanie" target="_blank" aria-label="GitHub" variant="ghost" color="neutral" />
     </template>
 
     <template #body>

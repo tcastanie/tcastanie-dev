@@ -23,6 +23,11 @@ const { hyperjump } = useHyperjump()
     <img v-if="partyMode" src="/gifs/valid-css2.png" width="88" height="31">
 
     <template #right>
+      <UButton :to="contactLinks.email" icon="i-mingcute-mail-send-line" :aria-label="$t('email')" color="neutral" variant="ghost" />
+      <UButton :to="contactLinks.linkedin" target="_blank" icon="i-mingcute-linkedin-line" aria-label="LinkedIn" color="neutral" variant="ghost" />
+      <UButton :to="contactLinks.malt" target="_blank" aria-label="Malt" color="neutral" variant="ghost" square>
+        <SvgMalt class="size-5" />
+      </UButton>
       <DrawerContact>
         <UButton
           :label="$t('contact')"
