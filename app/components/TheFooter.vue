@@ -28,13 +28,13 @@ const { hyperjump } = useHyperjump()
       <UButton :to="contactLinks.malt" target="_blank" aria-label="Malt" color="neutral" variant="ghost" square>
         <SvgMalt class="size-5" />
       </UButton>
-      <DrawerContact>
+      <LazyDrawerContact hydrate-on-interaction>
         <UButton
           :label="$t('contact')"
           trailing-icon="i-mingcute-send-plane-line"
           variant="ghost"
         />
-      </DrawerContact>
+      </LazyDrawerContact>
     </template>
   </UFooter>
   <audio

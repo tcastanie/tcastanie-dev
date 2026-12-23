@@ -87,7 +87,7 @@ Domaine l'Angélus, located in Sainte-Colombe (Figeac) in Lot, is a venue offeri
 
 ## Overview
 
-![Homepage](/doma/homepage.png){width="640" height="381" class="w-auto mx-auto" :zoom="false"}
+![Homepage](/doma/homepage.webp){loading="lazy" width="640" height="381" class="w-auto mx-auto" :zoom="false"}
 
 The site is divided into two distinct parts:
 
@@ -102,19 +102,19 @@ Each section has its own design: a light one for the gîtes, a dark one for the 
 
 Visitors can easily choose a date range based on availability and quickly pay for their reservation. Gîte bookings are separate from dog training course bookings.
 
-![Booking bar](/doma/booking-bar.png){width="640" height="118" class="w-auto mx-auto" :zoom="false"}
+![Booking bar](/doma/booking-bar.webp){loading="lazy" width="640" height="118" class="w-auto mx-auto" :zoom="false"}
 
 ### Presentation of gîtes and estate
 
 Simple pages displaying photos of the estate and gîtes, as well as all the amenities. Each gîte listing also includes an availability calendar.
 
-![Gîte listing preview](/doma/fiche-gite.png){width="640" height="381" class="w-auto mx-auto" :zoom="false"}
+![Gîte listing preview](/doma/fiche-gite.webp){loading="lazy" width="640" height="381" class="w-auto mx-auto" :zoom="false"}
 
 ### Breeding presentation
 
 Several pages with details about the estate's breeding services, dogs for sale or available for stud, as well as displaying the lineage family tree.
 
-![Lineage page preview](/doma/page-lignee.png){width="640" height="379" class="w-auto mx-auto" :zoom="false"}
+![Lineage page preview](/doma/page-lignee.webp){loading="lazy" width="640" height="379" class="w-auto mx-auto" :zoom="false"}
 
 ## Technical aspects
 
@@ -146,7 +146,7 @@ The estate's clients are happy to be able to book directly via the internet, wit
 
 The detailed display of the breeding's lineage dogs and dogs offered by the estate is an innovative element in the sheep dog breeding sector, which is still slow to adopt modern web practices.
 
-![Facebook feedback](/doma/fb-feedback.png){width="551" height="1133" class="w-auto mx-auto" :zoom="false"}
+![Facebook feedback](/doma/fb-feedback.webp){loading="lazy" width="551" height="1133" class="w-auto mx-auto" :zoom="false"}
 
 The deployed website properly reflects the combination of gîtes and sheep dog breeding and remains simple and effective in its objectives: presenting the estate and enabling bookings.
 

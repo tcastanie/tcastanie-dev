@@ -87,7 +87,7 @@ Le Domaine l'Angélus, situé à Sainte-Colombe (Figeac) dans le Lot, est un lie
 
 ## Aperçu
 
-![Page d'accueil](/doma/homepage.png){width="640" height="381" class="w-auto mx-auto" :zoom="false"}
+![Page d'accueil](/doma/homepage.webp){loading="lazy" width="640" height="381" class="w-auto mx-auto" :zoom="false"}
 
 Le site est divisé en deux parties distinctes : 
 
@@ -102,19 +102,19 @@ Chaque section possède un design qui lui est propre : un clair pour les gîtes,
 
 Les visiteurs peuvent facilement choisir une plage de dates en fonction des disponibilités et payer rapidement leur réservation. La réservation des gîtes est séparée de la réservation des cours de dressage.
 
-![Barre de réservation](/doma/booking-bar.png){width="640" height="118" class="w-auto mx-auto" :zoom="false"}
+![Barre de réservation](/doma/booking-bar.webp){loading="lazy" width="640" height="118" class="w-auto mx-auto" :zoom="false"}
 
 ### Présentation des gîtes et du domaine
 
 Des pages simples permettant d'afficher les photos du domaine et des gîtes, ainsi que l'ensemble des  aménagements. Dans chaque fiche de gîte, un calendrier de disponibilités est également présent.
 
-![Aperçu fiche gîte](/doma/fiche-gite.png){width="640" height="381" class="w-auto mx-auto" :zoom="false"}
+![Aperçu fiche gîte](/doma/fiche-gite.webp){loading="lazy" width="640" height="381" class="w-auto mx-auto" :zoom="false"}
 
 ### Présentation de l'élevage
 
 Plusieurs pages avec des détails sur les prestations de l'élevage du domaine, sur les chiens à vendre ou disponibles à la saillie, mais aussi l'affichage de l'arbre généalogique de la lignée.
 
-![Aperçu page lignée](/doma/page-lignee.png){width="640" height="379" class="w-auto mx-auto" :zoom="false"}
+![Aperçu page lignée](/doma/page-lignee.webp){loading="lazy" width="640" height="379" class="w-auto mx-auto" :zoom="false"}
 
 ## Aspects techniques
 
@@ -146,7 +146,7 @@ Les clients du domaine sont heureux de pouvoir réserver directement via interne
 
 L'affichage détaillé des chiens de lignée de l'élevage et des chiens proposés par le domaine est un élément novateur dans le secteur de l'élevage de troupeaux, qui tarde encore à utiliser le web moderne.
 
-![Feedback Facebook](/doma/fb-feedback.png){width="551" height="1133" class="w-auto mx-auto" :zoom="false"}
+![Feedback Facebook](/doma/fb-feedback.webp){loading="lazy" width="551" height="1133" class="w-auto mx-auto" :zoom="false"}
 
 Le site web déployé reflète bien la combinaison des gîtes et de l'élevage de chiens de troupeaux et reste simple et efficace dans ses objectifs : présenter le domaine et permettre la réservation.
 
@@ -158,11 +158,11 @@ Pour mieux répondre aux besoins du métier et pour suivre l'évolution de la de
 
 Développement d'un back-office répondant exactement aux besoins de gestion des réservations des gîtes, mais aussi des cours de dressage de chiens. Les opérations effectuées par les hôtes sont maintenant bien plus rapides et plus faciles à comprendre.
 
-![Aperçu back-office](/doma/back-office.webp){width="640" height="407" class="w-auto mx-auto" :zoom="false"}
+![Aperçu back-office](/doma/back-office.webp){loading="lazy" width="640" height="407" class="w-auto mx-auto" :zoom="false"}
 
 Un planning simplifié permettant de voir en un coup d'œil l'ensemble des visites attendues sur le Domaine ainsi que les informations importantes associées.
 
-![Aperçu planning](/doma/planning.webp){width="640" height="315" class="w-auto mx-auto" :zoom="false"}
+![Aperçu planning](/doma/planning.webp){loading="lazy" width="640" height="315" class="w-auto mx-auto" :zoom="false"}
 
 ### Refonte du site et améliorations des pages d'accueil
 

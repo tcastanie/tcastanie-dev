@@ -85,7 +85,7 @@ const links = shallowRef<ButtonProps[]>([
         :description="$t('hello')"
         orientation="horizontal"
         :features="features"
-        :ui="{ description: 'text-lg text-toned', links: 'flex-col', wrapper: 'arrive-item [--i:3]' }"
+        :ui="{ description: 'text-lg text-toned', links: 'flex-col', wrapper: 'arrive-text' }"
       >
         <template #top>
           <div class="relative h-63 content-end overflow-hidden w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -105,9 +105,9 @@ const links = shallowRef<ButtonProps[]>([
             >
               <template #default>
                 <h1>
-                  <span class="block font-semibold text-highlighted font-hubot text-4xl arrive-item [--i:1]">Thibaut Castanié</span>
+                  <span class="block font-semibold text-highlighted font-hubot text-4xl arrive-name">Thibaut Castanié</span>
                   {{ ' ' }}
-                  <span class="block text-toned font-normal text-xl tracking-normal text-balance arrive-item [--i:2]">
+                  <span class="block text-toned font-normal text-xl tracking-normal text-balance arrive-text">
                     {{ $t('main_subtitle') }}
                     <span class="block text-base text-muted">{{ $t('main_expertise') }}</span>
                   </span>
@@ -124,7 +124,7 @@ const links = shallowRef<ButtonProps[]>([
             {{ $t('home5') }}
           </div>
           <div class="flex flex-wrap gap-3 justify-start mt-8">
-            <DrawerContact>
+            <LazyDrawerContact hydrate-on-interaction>
               <UButton
                 :label="$t('contact_me')"
                 size="lg"
@@ -134,7 +134,7 @@ const links = shallowRef<ButtonProps[]>([
                   <UIcon v-else name="i-mingcute-send-plane-line" class="size-5" />
                 </template>
               </UButton>
-            </DrawerContact>
+            </LazyDrawerContact>
             <UButton
               v-for="{ label, icon, to, variant, color } in links"
               :key="label" size="lg"

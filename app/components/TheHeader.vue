@@ -45,7 +45,7 @@ const items = computed(() => [
       >
         <img src="/gifs/earth.gif" alt="" width="36" height="36" class="block">
       </button>
-      <SelectLocale class="hidden lg:flex" />
+      <LazySelectLocale hydrate-on-interaction class="hidden lg:flex" />
 
       <UButton
         icon="i-mingcute-celebrate-line"
@@ -62,7 +62,7 @@ const items = computed(() => [
     </template>
 
     <template #body>
-      <SelectLocale class="lg:hidden justify-self-end mb-4" />
+      <LazySelectLocale class="lg:hidden justify-self-end mb-4" />
       <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
     </template>
   </UHeader>

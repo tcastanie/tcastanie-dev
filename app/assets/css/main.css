@@ -100,7 +100,8 @@
 
 /* ---------- Arrival (home, first load only) ----------
    The grid rises from the horizon behind the name, the photo is set down,
-   then name, title and the rest drift up out of a blur, one after another.
+   the name comes into focus and the text glides up. No text starts transparent or
+   waits for a delay: it would hold back the first paint of the page's main content (LCP).
    The planet's sunrise is in ThePlanet.client.vue. */
 @property --grid-r {
   syntax: '<length>';
@@ -117,9 +118,11 @@
   .arrive .arrive-avatar {
     animation: arrive-avatar 1900ms var(--ease-out-cubic) both;
   }
-  .arrive .arrive-item {
-    animation: arrive-rise 1900ms var(--ease-out-cubic) both;
-    animation-delay: calc(var(--i, 0) * 260ms + 120ms);
+  .arrive .arrive-name {
+    animation: arrive-focus 1900ms var(--ease-out-cubic) both;
+  }
+  .arrive .arrive-text {
+    animation: arrive-glide 1900ms var(--ease-out-cubic) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -133,10 +136,14 @@
     --grid-r: 0px;
   }
 }
-@keyframes arrive-rise {
+@keyframes arrive-focus {
   from {
-    opacity: 0;
     filter: blur(12px);
+    translate: 0 36px;
+  }
+}
+@keyframes arrive-glide {
+  from {
     translate: 0 36px;
   }
 }
