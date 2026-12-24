@@ -63,7 +63,15 @@ const items = computed(() => [
 
     <template #body>
       <LazySelectLocale class="lg:hidden justify-self-end mb-4" />
-      <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
+      <UNavigationMenu
+        :items="items"
+        orientation="vertical"
+        class="-mx-2.5"
+        :ui="{
+          link: 'text-lg py-2.5 gap-2.5',
+          linkLeadingIcon: 'size-6',
+        }"
+      />
     </template>
   </UHeader>
 </template>
