@@ -94,6 +94,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-29',
   nitro: {
     prerender: {
+      autoSubfolderIndex: false,
       routes: [
         '/_ipx/s_1024x684/404-dark.webp',
         '/_ipx/s_1024x684/404-light.webp',
